@@ -5,7 +5,7 @@ const conexion = mysql.createConnection({
     user: process.env.DB_USER || "root",
     password: process.env.DB_PASSWORD || "",
     database: process.env.DB_NAME || "calculadoras_ambientales",
-    port: Number(process.env.DB_PORT) || 3306
+    port: Number(process.env.DB_PORT) || 3311
 });
 
 conexion.connect(err => {
