@@ -70,7 +70,7 @@ app.get("/registros", (req, res) => {
     });
 });
 
-const PORT = process.env.PORT || 3006;
+const PORT = process.env.PORT || 3306;
 
 app.listen(PORT, () => {
     console.log(`Servidor ejecutándose en el puerto ${PORT}`);
