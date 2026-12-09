@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Huella Ecológica</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+
+<body>
+
+    <div class="bg-layer">
+        <div class="bg-blob bg-blob-1"></div>
+        <div class="bg-blob bg-blob-2"></div>
+        <div class="bg-blob bg-blob-3"></div>
+        <div class="bg-grid"></div>
+    </div>
+
+    <div class="particles" id="particles"></div>
+
+    <div class="content">
+
+        <nav id="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    Calculador de Huella Ecológica
+                </div>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Volver</a></li>
+                    <li><a href="#info">Información</a></li>
+                    <li><a href="#calculadora">Calculadora</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-container">
+
+                <div class="hero-text">
+                    <div class="hero-badge">
+                        <i class="fa-solid fa-circle"></i>
+                        Análisis ambiental
+                    </div>
+
+                    <h1>
+                        Calcula tu<br>
+                        <span>Huella Ecológica</span>
+                    </h1>
+
+                    <p>
+                        Descubre cuántos hectares globales necesitas para mantener
+                        tu estilo de vida. Compara tu demanda de recursos naturales
+                        con la biocapacidad de la Tierra.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary"
+                            onclick="document.getElementById('calculadora').scrollIntoView()">
+                            <i class="fa-solid fa-calculator"></i>
+                            Calcular ahora
+                        </button>
+                        <button class="btn btn-secondary" onclick="document.getElementById('info').scrollIntoView()">
+                            Saber más
+                            <i class="fa-solid fa-arrow-down" style="font-size:12px;"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hero-image">
+                    <div class="hero-card">
+                        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1200&auto=format&fit=crop"
+                            alt="Bosque verde">
+                    </div>
+
+                    <div class="hero-float hero-float-1">
+                        <div class="dot dot-green"></div>
+                        1.6 ghá biocapacidad por persona
+                    </div>
+
+                    <div class="hero-float hero-float-2">
+                        <div class="dot dot-amber"></div>
+                        Tu análisis en 10 seg
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <div class="stats-bar reveal">
+            <div class="stat-item">
+                <div class="stat-number">1.6 ghá</div>
+                <div class="stat-label">Biocapacidad de la Tierra por persona</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">2.7 ghá</div>
+                <div class="stat-label">Promedio global de huella ecológica</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">1.7</div>
+                <div class="stat-label">Planetas que necesitaríamos</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">140%</div>
+                <div class="stat-label">Sobrecarga planetaria actual</div>
+            </div>
+        </div>
+
+        <section class="info-section" id="info">
+            <div class="section-header reveal">
+                <div class="section-tag">Entender el problema</div>
+                <h2>¿Qué es la huella ecológica?</h2>
+                <p>
+                    Mide la superficie de tierra y agua productiva necesaria
+                    para producir los recursos que consumes y absorber los
+                    residuos que generas.
+                </p>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card reveal">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3>Energía</h3>
+                    <p>
+                        La electricidad y los combustibles que usas demandan
+                        terrenos para extracción, infraestructura y absorción
+                        de emisiones. Cada kWh tiene su costo en superficie productiva.
+                    </p>
+                </div>
+
+                <div class="info-card reveal">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <h3>Alimentación</h3>
+                    <p>
+                        Tu dieta es el mayor componente de tu huella. La carne
+                        roja requiere hasta 15 veces más tierra que los vegetales.
+                        Comer local también reduce el impacto.
+                    </p>
+                </div>
+
+                <div class="info-card reveal">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-earth-americas"></i>
+                    </div>
+                    <h3>Biocapacidad</h3>
+                    <p>
+                        La Tierra puede regenerar 1.6 ghá por persona al año.
+                        Si tu huella supera este valor, estás consumiendo más
+                        de lo que el planeta puede reponer.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="calculator" id="calculadora">
+            <div class="calculator-card reveal">
+
+                <div class="section-header" style="margin-bottom:36px;">
+                    <div class="section-tag">Herramienta</div>
+                    <h2>Calculadora</h2>
+                </div>
+
+                <form onsubmit="event.preventDefault(); calcular();">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-user"></i> Nombre</label>
+                            <input type="text" id="nombre" required placeholder="Nombre completo">
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-house"></i> Metros cuadrados de vivienda</label>
+                            <input type="number" id="vivienda" value="80" min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-people-group"></i> Personas en el hogar</label>
+                            <input type="number" id="personas" value="3" min="1">
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-bolt"></i> kWh de electricidad al mes</label>
+                            <input type="number" id="kwh" value="200" min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-solar-panel"></i> Tipo de energía</label>
+                            <select id="tipoEnergia">
+                                <option value="1">Convencional</option>
+                                <option value="0.7">Mixta</option>
+                                <option value="0.35">Renovable</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-car"></i> Km en coche por semana</label>
+                            <input type="number" id="kmCoche" value="50" min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-plane"></i> Vuelos al año</label>
+                            <input type="number" id="vuelos" value="1" min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-drumstick-bite"></i> Tipo de dieta</label>
+                            <select id="dieta">
+                                <option value="0.4">Vegana</option>
+                                <option value="0.55">Vegetariana</option>
+                                <option value="0.85" selected>Omnívora</option>
+                                <option value="1.1">Carnívora</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-seedling"></i> % comida local y de temporada</label>
+                            <input type="number" id="comidaLocal" value="50" min="0" max="100">
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-trash-can"></i> Bolsas de basura por semana</label>
+                            <input type="number" id="basura" value="3" min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-recycle"></i> Nivel de reciclaje</label>
+                            <select id="reciclaje">
+                                <option value="0">Ninguno</option>
+                                <option value="0.3">Bajo</option>
+                                <option value="0.55" selected>Medio</option>
+                                <option value="0.8">Alto</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" type="submit"
+                        style="width:100%; margin-top:32px; justify-content:center; padding:16px;">
+                        <i class="fa-solid fa-bolt"></i>
+                        Calcular Huella Ecológica
+                    </button>
+                </form>
+
+                <div class="results" id="resultados">
+                    <div class="result-divider"></div>
+
+                    <div class="result-header">
+                        <h3>Huella ecológica de <span id="resultNombre"></span></h3>
+                    </div>
+
+                    <div class="result-main">
+                        <div class="result-number" id="total">0</div>
+                        <div class="result-unit">hectáreas globales (ghá) por año</div>
+                    </div>
+
+                    <div style="text-align:center; margin-bottom:12px;">
+                        <div class="biocapacity-line">
+                            <span class="bc-label">Biocapacidad Tierra: 1.6 ghá</span>
+                            <div class="bc-bar-bg">
+                                <div class="bc-bar-fill" id="bcBarFill"></div>
+                                <div class="bc-marker" id="bcMarker" style="left:0%;">
+                                    <span class="bc-marker-label" id="bcMarkerLabel">0 ghá</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="text-align:center; margin-bottom:40px;">
+                        <div class="level-indicator" id="levelIndicator">
+                            <i class="fa-solid fa-circle" style="font-size:8px;"></i>
+                            <span id="levelText">—</span>
+                        </div>
+                        <p class="level-desc" id="levelDesc"></p>
+                    </div>
+
+                    <div class="chart-container" id="chartContainer">
+                        <div class="chart-row">
+                            <div class="chart-label">Vivienda</div>
+                            <div class="chart-bar-bg">
+                                <div class="chart-bar" id="bar1">
+                                    <span class="chart-bar-value" id="barVal1"></span>
+                                </div>
+                            </div>
+                            <div class="chart-icon"><i class="fa-solid fa-house"></i></div>
+                        </div>
+                        <div class="chart-row">
+                            <div class="chart-label">Energía</div>
+                            <div class="chart-bar-bg">
+                                <div class="chart-bar" id="bar2">
+                                    <span class="chart-bar-value" id="barVal2"></span>
+                                </div>
+                            </div>
+                            <div class="chart-icon"><i class="fa-solid fa-bolt"></i></div>
+                        </div>
+                        <div class="chart-row">
+                            <div class="chart-label">Transporte</div>
+                            <div class="chart-bar-bg">
+                                <div class="chart-bar" id="bar3">
+                                    <span class="chart-bar-value" id="barVal3"></span>
+                                </div>
+                            </div>
+                            <div class="chart-icon"><i class="fa-solid fa-car"></i></div>
+                        </div>
+                        <div class="chart-row">
+                            <div class="chart-label">Alimentación</div>
+                            <div class="chart-bar-bg">
+                                <div class="chart-bar" id="bar4">
+                                    <span class="chart-bar-value" id="barVal4"></span>
+                                </div>
+                            </div>
+                            <div class="chart-icon"><i class="fa-solid fa-utensils"></i></div>
+                        </div>
+                        <div class="chart-row">
+                            <div class="chart-label">Residuos</div>
+                            <div class="chart-bar-bg">
+                                <div class="chart-bar" id="bar5">
+                                    <span class="chart-bar-value" id="barVal5"></span>
+                                </div>
+                            </div>
+                            <div class="chart-icon"><i class="fa-solid fa-trash-can"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="result-grid">
+                        <div class="result-card">
+                            <i class="fa-solid fa-house"></i>
+                            <h4>Vivienda</h4>
+                            <p id="r1">0 ghá</p>
+                        </div>
+                        <div class="result-card">
+                            <i class="fa-solid fa-bolt"></i>
+                            <h4>Energía</h4>
+                            <p id="r2">0 ghá</p>
+                        </div>
+                        <div class="result-card">
+                            <i class="fa-solid fa-car"></i>
+                            <h4>Transporte</h4>
+                            <p id="r3">0 ghá</p>
+                        </div>
+                        <div class="result-card">
+                            <i class="fa-solid fa-utensils"></i>
+                            <h4>Alimentación</h4>
+                            <p id="r4">0 ghá</p>
+                        </div>
+                        <div class="result-card">
+                            <i class="fa-solid fa-trash-can"></i>
+                            <h4>Residuos</h4>
+                            <p id="r5">0 ghá</p>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-secondary btn-pdf" onclick="generarPDF()">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        Descargar informe en PDF
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="../js/guardar.js"></script>
+</body>
+
+</html>

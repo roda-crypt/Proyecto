@@ -1,0 +1,79 @@
+const express = require("express");
+const cors = require("cors");
+const db = require("./db");
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+const path = require("path");
+app.use(express.static(path.join(__dirname, "../Public")));
+
+/* GUARDAR REGISTRO */
+app.post("/guardar", (req, res) => {
+
+    const { nombre, calculadora, resultado } = req.body;
+
+    console.log("Datos recibidos:", {
+        nombre,
+        calculadora,
+        resultado
+    });
+
+    const sql = `
+        INSERT INTO registros (nombre, calculadora, resultado)
+        VALUES (?, ?, ?)
+    `;
+
+    db.query(
+        sql,
+        [nombre, calculadora, resultado],
+        (err, result) => {
+
+            if (err) {
+                console.error("Error al guardar:", err);
+                return res.status(500).json({
+                    success: false,
+                    mensaje: "Error al guardar en la base de datos"
+                });
+            }
+
+            res.json({
+                success: true,
+                mensaje: "Datos guardados correctamente",
+                id: result.insertId
+            });
+        }
+    );
+});
+
+/* OBTENER REGISTROS */
+app.get("/registros", (req, res) => {
+
+    const sql = `
+        SELECT *
+        FROM registros
+        ORDER BY id DESC
+    `;
+
+    db.query(sql, (err, result) => {
+
+        if (err) {
+            console.error("Error al obtener registros:", err);
+            return res.status(500).json({
+                success: false,
+                mensaje: "Error al obtener registros"
+            });
+        }
+
+        res.json(result);
+    });
+});
+
+const PORT = process.env.PORT || 3006;
+
+app.listen(PORT, () => {
+    console.log(`Servidor ejecutándose en el puerto ${PORT}`);
+});
+
+
