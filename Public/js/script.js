@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function guardarUso(nombreUsuario) {
 
-    fetch("http://localhost:3000/guardar", {
+    fetch("https://4fi11jqeam.c38.airoapp.ai/guardar", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
