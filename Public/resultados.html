@@ -298,7 +298,7 @@
                 // =========================================================
                 // CONEXIÓN REAL A TU BASE DE DATOS
                 // =========================================================
-                const response = await fetch(`http://localhost:3306/registros?nombre=${encodeURIComponent(nombre)}`);
+                const response = await fetch(`http://localhost:3006/registros?nombre=${encodeURIComponent(nombre)}`);
                 
                 if (!response.ok) throw new Error("Error en el servidor");
                 
