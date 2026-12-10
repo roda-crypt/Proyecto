@@ -1,12 +1,19 @@
-import mysql from 'mysql2/promise';
+const mysql = require("mysql2");
 
-const connection = await mysql.createConnection({
-  host: process.env.DB_HOST,
-  port: Number(process.env.DB_PORT || '3306'),
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
-  ssl: { rejectUnauthorized: false }
+const db = mysql.createPool({
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAMEE,
+    port: Number(process.env.DB_PORT || 3006),
+      ssl: { rejectUnauthorized: false }
+
+
+    waitForConnections: true,
+    connectionLimit: 10,
+    maxIdle: 5,
+    idleTimeout: 30000,
+    queueLimit: 0
 });
 
 // Verificar conexión
@@ -21,3 +28,4 @@ db.getConnection((err, connection) => {
 });
 
 module.exports = db;
+
