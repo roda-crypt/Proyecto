@@ -956,7 +956,7 @@
 
         /* FUNCIÓN PARA CARGAR LOS DATOS (Se llama solo si la contraseña es correcta) */
         function cargarDatos() {
-            fetch("http://localhost:3006/registros")
+            fetch("/registros")
                 .then(res => res.json())
                 .then(datos => {
                     allData = datos;

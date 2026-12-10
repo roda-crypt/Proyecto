@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function guardarUso(nombreUsuario) {
 
-    fetch("http://localhost:3006/guardar", {
+    fetch("/guardar", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
