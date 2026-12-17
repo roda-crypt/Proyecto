@@ -18,6 +18,161 @@
 
   <!-- jsPDF para la generación de PDF -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    /* --- Diseño de la tabla informativa --- */
+    .eco-table-wrapper {
+      max-width: 940px;
+      margin: 1.5rem auto;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(27, 94, 32, 0.08);
+      border: 1px solid #e2efe3;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .eco-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .eco-table thead th {
+      background-color: #f3f9f3;
+      color: #1b5e20;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 14px 18px;
+      border-bottom: 2px solid #d7ebd8;
+    }
+
+    .eco-table tbody tr {
+      transition: background-color 0.2s ease;
+      border-bottom: 1px solid #edf5ee;
+    }
+
+    .eco-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .eco-table tbody tr:hover:not(.eco-row-disabled) {
+      background-color: #f8fcf8;
+    }
+
+    .eco-table tbody tr.eco-row-disabled {
+      background-color: #fafcfa;
+      opacity: 0.8;
+    }
+
+    .eco-table tbody td {
+      padding: 14px 18px;
+      color: #2c3e30;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      vertical-align: middle;
+    }
+
+    .eco-table tbody td:first-child {
+      font-weight: 600;
+      color: #1b4332;
+      white-space: nowrap;
+      width: 24%;
+    }
+
+    .eco-table tbody td:first-child i {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      margin-right: 10px;
+      border-radius: 8px;
+      background-color: #e8f5e9;
+      color: #388e3c;
+      font-size: 0.95rem;
+    }
+
+    .eco-table tbody td:nth-child(2) {
+      color: #4a5d4e;
+      width: 40%;
+    }
+
+    .eco-table tbody td:last-child {
+      width: 36%;
+    }
+
+    .eco-converter-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .eco-unit-input {
+      width: 82px;
+      padding: 6px 10px;
+      border: 1.5px solid #c8e6c9;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #1b5e20;
+      background-color: #ffffff;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .eco-unit-input:focus {
+      border-color: #43a047;
+      box-shadow: 0 0 0 3px rgba(67, 160, 71, 0.15);
+    }
+
+    .eco-unit-label {
+      font-size: 0.84rem;
+      color: #556b5a;
+    }
+
+    .eco-result-text {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #2e7d32;
+    }
+
+    .eco-na-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: #eef3ef;
+      color: #6c7d70;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    @media (max-width: 720px) {
+      .eco-table thead {
+        display: none;
+      }
+
+      .eco-table tbody tr {
+        display: block;
+        padding: 12px 16px;
+      }
+
+      .eco-table tbody td {
+        display: block;
+        padding: 5px 0;
+        width: 100% !important;
+        white-space: normal;
+      }
+
+      .eco-table tbody td:nth-child(2),
+      .eco-table tbody td:last-child {
+        padding-left: 42px;
+      }
+    }
+  </style>
+
 
 </head>
 
